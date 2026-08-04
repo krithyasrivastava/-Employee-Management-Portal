@@ -1,8 +1,15 @@
 import React from 'react'
+import Header from '../Others/Header'
+import TaskNumber from '../Others/TaskNumber'
+import { TaskList } from '../TaskList/TaskList'
 
 const EmployeeDashboard = () => {
   return (
-    <div>EmployeeDashboard</div>
+    <>
+    <Header/>
+    <TaskNumber/>
+    <TaskList/>
+    </>
   )
 }
 

@@ -15,7 +15,8 @@ const TaskCard = () => {
           </div>
 
           <h2 className="text-3xl font-bold mt-5">
-            Make a UI Design
+            Make a UI Design for youtube
+          
           </h2>
 
           <p className="mt-3 text-white/90 leading-7">

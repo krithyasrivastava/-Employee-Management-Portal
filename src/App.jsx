@@ -6,9 +6,9 @@ import AdminDashboard from './Components/Dashboard/AdminDashboard'
 const App = () => {
   return (
    <>
-   {/* <Login/>  */}
-   {/* <EmployeeDashboard/> */}
-   {/* <AdminDashboard/> */}
+    <Login/> 
+    <EmployeeDashboard/> 
+    <AdminDashboard/> 
    </> 
   )
 }

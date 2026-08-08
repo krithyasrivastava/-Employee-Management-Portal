@@ -9,11 +9,7 @@ const Header = () => {
           {/* Left Section */}
           <div>
             <p className="text-gray-500 text-lg font-medium">
-<<<<<<< HEAD
-              Welcome,
-=======
-              Welcome ,
->>>>>>> 71d39de (Updated project)
+
             </p>
 
             <h1 className="text-4xl font-bold text-[#2F6F5E] mt-1 leading-tight">

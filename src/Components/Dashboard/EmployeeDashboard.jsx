@@ -3,12 +3,15 @@ import Header from '../Others/Header'
 import TaskNumber from '../Others/TaskNumber'
 import { TaskList } from '../TaskList/TaskList'
 
-const EmployeeDashboard = () => {
+const EmployeeDashboard = ({data}) => {
+  console.log(data)
+  
   return (
     <>
-    <Header/>
-    <TaskNumber/>
-    <TaskList/>
+  
+    <Header data={data}/>
+    <TaskNumber data={data}/>
+    <TaskList data={data}/>
     </>
   )
 }

@@ -9,22 +9,39 @@ import { AuthContext } from './Context/AuthProvider'
 const App = () => {
 
   // useEffect(() => {
-  //   // setLocalStorage()
+  //   setLocalStorage()}, [])
   //   // getLocalStorage()
   
   // },)
 
   const[user, setUser] = useState(null)
+  const[loggedInUserData, setLoggedInUserData] = useState(null)
   const Authdata= useContext(AuthContext)
-  console.log(Authdata)
+  
+
+  // useEffect(()=>{
+  //   if (Authdata){
+  //     const loggedInUser = localStorage.getItem("loggedInUser")
+  //     if(loggedInUser){
+  //       setUser(JSON.parse(loggedInUser).role)
+  //   }}  
+
+  // },[Authdata]) 
 
   const handleLogin=(email, password)=>{
-    if (email=='admin@me.com'&& password=='123'){
-      setUser("admin")
-      console.log(user)
-    } else if (email=='employee@me.com'&& password=='123'){
-     setUser("employee")
-      console.log(user)
+    if (Authdata && Authdata.admin.find((a)=> a.email==email && a.password==password)){
+      setUser({role: "admin"})
+      localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin"}))
+    } else if (Authdata){
+      const employee = Authdata.employees.find((e)=> e.email==email && e.password==password)
+      if (employee){
+        setUser({role: "employee"})
+        setLoggedInUserData(employee)
+        localStorage.setItem("loggedInUser", JSON.stringify({role: "employee", employee: employee}))
+      }else {
+      alert("Invalid credentials");
+    }
+     
     }else{
       alert("Invalid credentials")
     }
@@ -32,17 +49,14 @@ const App = () => {
   }
   
   
-
+  
   return (
    <>
 
-    <Login/> 
-    <EmployeeDashboard/> 
-    <AdminDashboard/> 
-=======
+   
    {!user? <Login handleLogin={handleLogin}/> :''}
-   {user=='admin'? <AdminDashboard/> :''}
-   {user=='employee'? <EmployeeDashboard/> :''}
+   {user?.role=='admin'? <AdminDashboard data={loggedInUserData}/> :''}
+   {user?.role=='employee'? <EmployeeDashboard data={loggedInUserData}/> :''}
    
 
    </> 

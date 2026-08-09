@@ -4,6 +4,7 @@ const employees = [
   {
     id: 1,
     email: "employee1@gmail.com",
+    name: "Shrey Srivastava",
     password: "123",
     tasks: [
       {
@@ -52,6 +53,7 @@ const employees = [
   {
     id: 2,
     email: "employee2@gmail.com",
+    name: "John Doe",
     password: "123",
     tasks: [
       {
@@ -90,6 +92,7 @@ const employees = [
   {
     id: 3,
     email: "employee3@gmail.com",
+    name: "Jane Smith",
     password: "123",
     tasks: [
       {
@@ -148,6 +151,7 @@ const employees = [
   {
     id: 4,
     email: "employee4@gmail.com",
+    name: "Michael Johnson",
     password: "123",
     tasks: [
       {
@@ -196,6 +200,7 @@ const employees = [
   {
     id: 5,
     email: "employee5@gmail.com",
+    name: "Emily Davis",
     password: "123",
     tasks: [
       {
@@ -266,6 +271,13 @@ const admin = [
   {
     id: 1,
     email: "admin@gmail.com",
+    name: "Admin User",
+    password: "123"
+  },
+  {
+    id: 2,
+    email: "krithyasrivastava@gmail.com",
+    name: "Krihya Srivastava",
     password: "123"
   }
 ]

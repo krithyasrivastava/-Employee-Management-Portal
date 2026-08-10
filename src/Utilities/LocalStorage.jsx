@@ -4,7 +4,7 @@ const employees = [
   {
     id: 1,
     email: "employee1@gmail.com",
-    name: "Shrey Srivastava",
+    name: "Shrey Srivastav",
     password: "123",
     tasks: [
       {
@@ -279,6 +279,12 @@ const admin = [
     email: "krithyasrivastava@gmail.com",
     name: "Krihya Srivastava",
     password: "123"
+  },
+  {
+    id:3,
+    email: "admin1@gmail.com",
+    name: "Pragyan Srivastava",
+    password:"123"
   }
 ]
 

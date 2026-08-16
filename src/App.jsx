@@ -8,9 +8,9 @@ import { useContext } from 'react'
 import { AuthContext } from './Context/AuthProvider'
 const App = () => {
 
-  // useEffect(() => {
-  //   setLocalStorage()}, [])
-  //   // getLocalStorage()
+  useEffect(() => {
+    setLocalStorage()}, [])
+    getLocalStorage()
   
   // },)
 
@@ -19,19 +19,24 @@ const App = () => {
   const Authdata= useContext(AuthContext)
   
 
-  // useEffect(()=>{
-  //   if (Authdata){
-  //     const loggedInUser = localStorage.getItem("loggedInUser")
-  //     if(loggedInUser){
-  //       setUser(JSON.parse(loggedInUser).role)
-  //   }}  
-
-  // },[Authdata]) 
+ useEffect(() => {
+  if (Authdata){
+    const loggedInUser = localStorage.getItem("loggedInUser")
+    if (loggedInUser){
+      const parsed = JSON.parse(loggedInUser)
+      setUser({role: parsed.role})
+      if (parsed.role === "admin") setLoggedInUserData(parsed.admin)
+      if (parsed.role === "employee") setLoggedInUserData(parsed.employee)
+    }
+  }
+}, [Authdata]) 
 
   const handleLogin=(email, password)=>{
-    if (Authdata && Authdata.admin.find((a)=> a.email==email && a.password==password)){
+    const admin = Authdata.admin.find((a)=> a.email==email && a.password==password)
+    if (admin){
       setUser({role: "admin"})
-      localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin"}))
+      setLoggedInUserData(admin)
+      localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin",admin: admin }))
     } else if (Authdata){
       const employee = Authdata.employees.find((e)=> e.email==email && e.password==password)
       if (employee){

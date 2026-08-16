@@ -6,6 +6,14 @@ const employees = [
     email: "employee1@gmail.com",
     name: "Shrey Srivastav",
     password: "123",
+
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1
+    },
+
     tasks: [
       {
         active: true,
@@ -55,6 +63,14 @@ const employees = [
     email: "employee2@gmail.com",
     name: "John Doe",
     password: "123",
+
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 0
+    },
+
     tasks: [
       {
         active: true,
@@ -94,6 +110,14 @@ const employees = [
     email: "employee3@gmail.com",
     name: "Jane Smith",
     password: "123",
+
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 2,
+      failed: 1
+    },
+
     tasks: [
       {
         active: true,
@@ -153,6 +177,14 @@ const employees = [
     email: "employee4@gmail.com",
     name: "Michael Johnson",
     password: "123",
+
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 1,
+      failed: 1
+    },
+
     tasks: [
       {
         active: true,
@@ -202,6 +234,14 @@ const employees = [
     email: "employee5@gmail.com",
     name: "Emily Davis",
     password: "123",
+
+    taskNumbers: {
+      active: 2,
+      newTask: 1,
+      completed: 3,
+      failed: 1
+    },
+
     tasks: [
       {
         active: true,
@@ -267,6 +307,7 @@ const employees = [
   }
 ]
 
+
 const admin = [
   {
     id: 1,
@@ -288,16 +329,39 @@ const admin = [
   }
 ]
 
-export const setLocalStorage = () =>{
-    localStorage.setItem("employees", JSON.stringify(employees))
-    localStorage.setItem("admin", JSON.stringify(admin))
-     
+
+export const setLocalStorage = () => {
+
+  localStorage.setItem(
+    "employees",
+    JSON.stringify(employees)
+  )
+
+  localStorage.setItem(
+    "admin",
+    JSON.stringify(admin)
+  )
 
 }
 
-export const getLocalStorage = () =>{
-   const employees= JSON.parse (localStorage.getItem("employees"))
-   const admin=  JSON.parse (localStorage.getItem("admin"))
 
-   return {employees,admin}
+
+  
+
+export const getLocalStorage = () => {
+
+  const employees = JSON.parse(
+    localStorage.getItem("employees")
+  )
+
+  const admin = JSON.parse(
+    localStorage.getItem("admin")
+  )
+
+  return {
+    employees,
+    admin
+  }
+
 }
+

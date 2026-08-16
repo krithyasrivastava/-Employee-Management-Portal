@@ -1,6 +1,7 @@
 import React from 'react'
 
-const Header = () => {
+const Header = ({data}) => {
+  
   return (
     <>
       <div className="w-full">
@@ -8,13 +9,9 @@ const Header = () => {
 
           {/* Left Section */}
           <div>
-            <p className="text-gray-500 text-lg font-medium">
-
-            </p>
-
             <h1 className="text-4xl font-bold text-[#2F6F5E] mt-1 leading-tight">
               Hello! <br />
-              <span className="text-gray-800">Krithya ☺️</span>
+              <span className="text-gray-800">{data.name} ☺️</span>
             </h1>
           </div>
 

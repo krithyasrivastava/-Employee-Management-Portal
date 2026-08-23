@@ -1,6 +1,10 @@
 import React from 'react'
+import { useContext } from 'react'
+import { AuthContext } from '../../Context/AuthProvider'
 
-const TaskCard = () => {
+const TaskCard = ({ employee ,task}) => {
+  
+     
   return (
     <>
     {/* Task Card */}
@@ -10,18 +14,17 @@ const TaskCard = () => {
            
 
             <h3 className="text-sm opacity-90">
-              12 July 2026
+              {task.taskDate}
             </h3>
           </div>
 
           <h2 className="text-3xl font-bold mt-5">
-            Make a UI Design for youtube
+            {task.taskTitle}
           
           </h2>
 
           <p className="mt-3 text-white/90 leading-7">
-            This task is to design the complete UI for the Employee
-            Management System dashboard and make it responsive.
+            {task.taskDescription}
           </p>
 
           <div className="grid grid-cols-2 gap-5 mt-8">
@@ -32,7 +35,7 @@ const TaskCard = () => {
               </h4>
 
               <p className="font-semibold text-lg">
-                Krithya
+                {employee.name}
               </p>
             </div>
 
@@ -42,7 +45,7 @@ const TaskCard = () => {
               </h4>
 
               <p className="font-semibold text-lg">
-                Design
+                {task.category}
               </p>
             </div>
 
@@ -50,7 +53,7 @@ const TaskCard = () => {
 
           <div className="mt-8 flex justify-end">
             <button className="bg-white text-[#2F6F5E] px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition">
-              Check Status
+              Completed : {task.completed ? "Yes" : "No"}
             </button>
           </div>
 

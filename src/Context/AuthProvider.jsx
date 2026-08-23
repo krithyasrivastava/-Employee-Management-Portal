@@ -1,27 +1,52 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createContext } from 'react'
-export const AuthContext = createContext()
-import { useState } from 'react'
 import { getLocalStorage } from '../Utilities/LocalStorage'
+import { useContext } from 'react'
 
-const AuthProvider = ({children}) => {
+import { setLocalStorage } from '../Utilities/LocalStorage'
 
-    const [userData, setUserData] = useState(null)
 
-    useEffect(()=>{
-        const{ employees,admin}= getLocalStorage()
-  setUserData({employees, admin})
+export const AuthContext = createContext()
 
-    },[])
-  
+const AuthProvider = ({ children }) => {
 
-  return (
-    <>
-      <AuthContext.Provider  value={userData}>
-        {children}
-      </AuthContext.Provider>
-    </>
-  )
+    const [userData, setUserData] = useState({
+        employees: [],
+        admin: []
+    })
+
+    useEffect(() => {
+
+        const { employees, admin } = getLocalStorage()
+
+        setUserData({
+            employees: employees || [],
+            admin: admin || []
+        })
+
+    }, [])
+
+
+    const updateEmployees = (employees) => {
+
+        setUserData((prev) => ({
+            ...prev,
+            employees: employees
+        }))
+
+    }
+
+
+    return (
+        <AuthContext.Provider
+            value={{
+                ...userData,
+                updateEmployees
+            }}
+        >
+            {children}
+        </AuthContext.Provider>
+    )
 }
 
 export default AuthProvider

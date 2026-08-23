@@ -7,6 +7,7 @@ import { getLocalStorage } from './Utilities/LocalStorage'
 import { useContext } from 'react'
 import { AuthContext } from './Context/AuthProvider'
 const App = () => {
+  // localStorage.clear()
 
   useEffect(() => {
     setLocalStorage()}, [])

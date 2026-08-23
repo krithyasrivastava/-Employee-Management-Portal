@@ -1,6 +1,11 @@
 import React from 'react'
 
 const Header = ({data}) => {
+
+  const handleLogout=()=>{
+    localStorage.setItem('loggedInUser','')
+    window.location.reload()
+  } 
   
   return (
     <>
@@ -18,7 +23,7 @@ const Header = ({data}) => {
           {/* Logout Button */}
           <button
             className="mt-6 md:mt-0 bg-[#2F6F5E] text-white px-8 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:bg-[#285C50] hover:-translate-y-1 hover:shadow-2xl active:scale-95"
-          >
+           onClick={handleLogout}>
             Log Out
           </button>
 
